@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our Little Universe — Kaviarasan × Krishnamounika</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- ===== MEDIA: files live in the "media" folder next to this file =====
+     Photos: media/photos/photo1.jpg ... photo12.jpg (add data-caption / data-date if you like; missing photos are skipped)
+     Audio:  media/background.mp3, media/voice.mp3, media/song.mp3 (rename your files to match) -->
+<div id="mediaSlots" hidden data-music="media/background.mp3" data-voice="media/voice.mp3" data-song="media/song.mp3" data-songtitle="Our Song">
+  <img src="media/photos/photo1.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo2.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo3.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo4.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo5.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo6.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo7.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo8.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo9.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo10.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo11.jpg" data-caption="" data-date="" alt="">
+  <img src="media/photos/photo12.jpg" data-caption="" data-date="" alt="">
+</div>
+<div id="load">Gathering stars…</div>
+
+<div id="intro" class="ov on">
+  <p id="t1">In an infinite universe…</p>
+  <p id="t2">Somewhere, two hearts found their own little world.</p>
+  <h1 id="t3">KAVIARASAN × KRISHNAMOUNIKA</h1>
+  <h2 id="t4">Happy First Anniversary</h2>
+  <button id="enter" class="btn big">Enter our universe</button>
+  <button id="skip" class="btn ghost">Skip intro</button>
+</div>
+
+<p id="cap"></p>
+
+<nav id="nav">
+  <button id="prev" aria-label="Previous scene">‹</button>
+  <span id="lab"></span>
+  <button id="next" aria-label="Next scene">›</button>
+  <button id="bgm" title="Background music on/off" aria-label="Background music">♪</button>
+  <button id="editBtn">Edit</button>
+</nav>
+
+<section id="card" class="ov"><button class="x">×</button><img alt=""><h3></h3><time></time><p></p></section>
+
+<section id="voice" class="ov">
+  <button class="x">×</button>
+  <div class="pulse"></div>
+  <canvas id="wave" width="720" height="140"></canvas>
+  <p class="hint" id="vhint">Choose his recording (MP3, M4A or WAV)</p>
+  <label class="btn">Choose voice message<input id="vfile" type="file" accept=".mp3,.m4a,.wav,audio/*" hidden></label>
+  <div class="pl"><button class="play">▶</button><input class="seek" type="range" min="0" max="1000" value="0"><span class="tm">0:00 / 0:00</span></div>
+</section>
+
+<section id="song" class="ov">
+  <button class="x">×</button>
+  <h3 id="stitle">Our Song</h3>
+  <canvas id="eq" width="320" height="60"></canvas>
+  <label class="btn">Choose song<input id="sfile" type="file" accept=".mp3,.m4a,.wav,audio/*" hidden></label>
+  <div class="pl"><button class="play">▶</button><input class="seek" type="range" min="0" max="1000" value="0"><span class="tm">0:00 / 0:00</span></div>
+  <label class="vol">Volume <input id="vol" type="range" min="0" max="1" step=".01" value=".8"></label>
+</section>
+
+<section id="letter" class="ov"><button class="x">×</button><div id="ltext"></div></section>
+
+<section id="sur" class="ov">
+  <h3 id="cd"></h3>
+  <h4>Our future</h4><ul id="fut"></ul>
+  <h4>Cosmic time capsule</h4>
+  <textarea id="capIn" rows="3" placeholder="Write to your future selves…"></textarea>
+  <button class="btn" id="capSave">Seal until next anniversary</button>
+  <p id="capOut"></p>
+</section>
+
+<section id="lb" class="ov"><button class="x">×</button><img alt=""><p></p></section>
+
+<section id="fin" class="ov">
+  <p id="f1">Across billions of galaxies, countless stars and infinite possibilities…</p>
+  <p id="f2">I’m glad our paths crossed.</p>
+  <h2 id="f3">Happy First Anniversary</h2>
+  <div id="fnames"><span>KAVIARASAN</span><i>❤</i><span>KRISHNAMOUNIKA</span></div>
+  <button id="replay" class="btn big">Replay our universe</button>
+</section>
+<div id="flash"></div><div id="toast"></div>
+
+<dialog id="ed">
+  <h3>Make it yours</h3>
+  <label>Anniversary date <input type="date" id="eDate"></label>
+  <label>Love letter <textarea id="eLetter" rows="6"></textarea></label>
+  <label>Six reasons (one per line) <textarea id="eReasons" rows="6"></textarea></label>
+  <label>Our future (one per line) <textarea id="eFuture" rows="4"></textarea></label>
+  <label>Secret star message <textarea id="eSecret" rows="2"></textarea></label>
+  <label>Memories (one per line: title | date | story) <textarea id="eMem" rows="7"></textarea></label>
+  <label class="btn">Background music<input id="mfile" type="file" accept=".mp3,.m4a,.wav,audio/*" hidden></label>
+  <label class="btn">Add photos<input id="pfile" type="file" accept="image/*" multiple hidden></label>
+  <div id="plist"></div>
+  <button class="btn" id="edClose">Done</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
